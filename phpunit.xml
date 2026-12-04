@@ -32,5 +32,13 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- Testes nunca usam GPT, Intelligence ou Core reais, mesmo com o .env do experimento ligado a eles. -->
+        <env name="GOVISION_VISUAL_DRIVER" value="fake" force="true"/>
+        <env name="GOVISION_EVIDENCE_DRIVER" value="fixture" force="true"/>
+        <env name="GOVISION_AUTH_DRIVER" value="local" force="true"/>
+        <env name="GOVISION_PROVIDER_KEY_FILE" value="" force="true"/>
+        <env name="GOVISION_EVIDENCE_KEY_FILE" value="" force="true"/>
+        <env name="GOVISION_EVIDENCE_URL" value="http://127.0.0.1:9" force="true"/>
+        <env name="GOVISION_VISUAL_ENDPOINT" value="http://127.0.0.1:9" force="true"/>
     </php>
 </phpunit>

@@ -124,9 +124,18 @@ class HttpFlowTest extends TestCase
         $this->as()->get('/arquivos/analises/1/anotada')->assertOk()->assertHeader('Content-Type', 'image/png');
         $this->as()->get('/casos/1/relatorio')->assertOk()->assertSee('Rascunho para revisão');
 
+        // GV-01: os achados mudaram depois do plano; selar exige gerar de novo (ou omitir explicitamente).
+        $this->as()->get('/casos/1')->assertSee('Plano desatualizado')->assertSee('Concluir sem o plano antigo');
+        $this->as()->post('/casos/1/concluir', ['version' => $run()->review_version])->assertSessionHasErrors('review');
+        $this->assertSame('in_review', CaseFile::find(1)->status);
+        $this->as()->post('/analises/1/retry', ['refresh' => 1]);
+        $this->as()->get('/casos/1')->assertDontSee('Plano desatualizado');
+
         // Concluir: snapshot selado; depois disso, nenhuma alteração passa (G22).
         $this->as()->post('/casos/1/concluir', ['version' => $run()->review_version])->assertRedirect('/casos/1');
         $snap = $run()->snapshots[0];
+        $this->assertSame('current', $snap['plan']['state']);
+        $this->assertSame($snap['clinical_input']['hash'], $snap['plan']['input_hash']);
         $this->assertSame(['Dra. Demo', 'corrected'], [$snap['reviewer']['name'], $snap['visual']['findings'][0]['review_status']]);
         $this->as()->postJson('/analises/1/achados/f1', ['version' => $run()->review_version])->assertStatus(409)->assertJson(['code' => 'sealed']);
         $this->as()->get('/casos/1/relatorio')->assertOk()->assertSee('Revisão selada · v'.$snap['version'])->assertDontSee('Terceiro molar incluso');

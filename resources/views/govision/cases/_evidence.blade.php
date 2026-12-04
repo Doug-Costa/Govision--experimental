@@ -5,7 +5,10 @@
         <span class="muted small">Achados rejeitados ficam de fora; correções entram na consulta.</span>
     </form>
 @endif
-@php($sectionTitles = ['evidence' => 'Síntese da literatura', 'complementary_evaluation' => 'Avaliação complementar', 'treatment_context' => 'Plano de tratamento'])
+@if ($case->status !== 'reviewed' && in_array(\App\GoVision\ClinicalInput::planState($run), ['stale', 'unverified'], true))
+    <p class="pill pill-warn small">Gerado para achados anteriores às últimas correções</p>
+@endif
+@php($sectionTitles =['evidence' => 'Síntese da literatura', 'complementary_evaluation' => 'Avaliação complementar', 'treatment_context' => 'Plano de tratamento'])
 @if ($run->evidence_status === 'unavailable')
     <div class="notice">
         <p>{{ \App\GoVision\Messages::for('EVIDENCE_UNAVAILABLE')['message'] }}</p>

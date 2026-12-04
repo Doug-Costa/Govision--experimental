@@ -96,12 +96,14 @@ class CaseController extends Controller
         abort_unless($run && $run->status === AnalysisRun::READY, 409);
         $version = (int) $request->validate(['version' => ['required', 'integer']])['version'];
         try {
-            $snap = Review::conclude($run, $version, $request->attributes->get('viewer'));
+            // omit_plan: escolha explícita de selar sem o plano gerado para outras entradas.
+            $snap = Review::conclude($run, $version, $request->attributes->get('viewer'), $request->boolean('omit_plan'));
         } catch (ReviewConflict $e) {
             return redirect()->route('gv.cases.show', $c)->withErrors(['review' => $e->message()]);
         }
+        $note = str_starts_with($snap['plan']['state'], 'omitted_') ? ' O plano anterior não foi incluído.' : '';
 
-        return redirect()->route('gv.cases.show', $c)->with('status', 'Revisão concluída e selada (versão '.$snap['version'].').');
+        return redirect()->route('gv.cases.show', $c)->with('status', 'Revisão concluída e selada (versão '.$snap['version'].').'.$note);
     }
 
     // Reabrir: o snapshot anterior continua válido; a próxima conclusão gera a sucessora.
@@ -133,6 +135,8 @@ class CaseController extends Controller
             'evidenceStatus' => $snap ? $snap['evidence_status'] : $run->evidence_status,
             'hasMarks' => collect($snap['annotations'] ?? $run->annotations ?? [])->contains(fn ($a) => ($a['review_status'] ?? null) === 'reviewed'),
             'reviewed' => self::decided($visual), 'draft' => $snap === null,
+            // Rascunho: estado atual do plano; selado: o que ficou registrado no snapshot.
+            'planState' => $snap ? ($snap['plan']['state'] ?? 'legacy') : \App\GoVision\ClinicalInput::planState($run),
         ]);
     }
 

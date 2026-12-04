@@ -109,6 +109,12 @@
         <section class="report-section"><h2>Plano de tratamento</h2>
             <p class="report-evidence-notice">A consulta ao acervo não encontrou fontes pertinentes para os achados revisados.</p>
         </section>
+    @elseif ($evidenceStatus === 'omitted_stale')
+        <section class="report-section"><h2>Plano de tratamento</h2>
+            <p class="report-evidence-notice">O plano disponível havia sido gerado para achados diferentes dos revisados. Por decisão do revisor, ele não foi incluído nesta versão.</p>
+        </section>
+    @elseif (in_array($planState ?? null, ['stale', 'unverified'], true))
+        <p class="report-evidence-notice">Rascunho: este plano foi gerado para achados diferentes dos atuais. Gere o plano de novo antes de concluir.</p>
     @endif
     @if ($ev && $evidenceStatus !== 'unavailable')
         @if ($evidenceStatus === 'partial')

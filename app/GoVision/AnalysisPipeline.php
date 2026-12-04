@@ -204,6 +204,10 @@ final class AnalysisPipeline
             ))], $visual['query_topics']),
         ];
         $prov = $run->provenance ?? [];
+        // Calculado sobre o mesmo estado usado na consulta: se o revisor mudar algo
+        // durante a busca, o plano já nasce marcado como desatualizado.
+        $inputHash = ClinicalInput::hash($run);
+        $inputVersion = (int) $run->review_version;
         try {
             $ev = $this->evidenceValidator->validate($this->evidence->search($request, $run->owner_id), $findingIds);
             $status = $ev['status'];
@@ -218,6 +222,12 @@ final class AnalysisPipeline
             Storage::disk(config('govision.disk'))->put($run->exam->runDir($run->id).'/evidence.json', json_encode($ev, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
         }
         $prov['evidence'] = $this->evidence->describe() + ['at' => now()->toIso8601String()];
+        // Só um plano efetivamente obtido herda a impressão digital; falha mantém a do plano anterior.
+        if ($ev !== null) {
+            $prov['evidence'] += ['input_hash' => $inputHash, 'input_schema' => ClinicalInput::SCHEMA, 'input_review_version' => $inputVersion];
+        } elseif (isset($run->provenance['evidence']['input_hash'])) {
+            $prov['evidence'] += array_intersect_key($run->provenance['evidence'], array_flip(['input_hash', 'input_schema', 'input_review_version']));
+        }
         // Visual e caso continuam disponíveis mesmo sem fontes (§7).
         $run->update([
             'status' => AnalysisRun::READY,

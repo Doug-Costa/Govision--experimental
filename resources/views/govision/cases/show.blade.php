@@ -39,6 +39,23 @@
 
     @if ($errors->has('review'))<div class="notice warn" role="alert">{{ $errors->first('review') }}</div>@endif
     @if (session('status'))<div class="notice" role="status"><p>{{ session('status') }}</p></div>@endif
+    @php($planState = $sealed ? null : \App\GoVision\ClinicalInput::planState($run))
+    @if (in_array($planState, ['stale', 'unverified'], true))
+        <div class="notice warn plan-stale" role="status" data-plan-state="{{ $planState }}">
+            <p><strong>Plano desatualizado.</strong>
+                {{ $planState === 'stale' ? 'Os achados mudaram depois que o plano foi gerado.' : 'Este plano é anterior ao controle de correspondência e não dá para confirmar para quais achados foi gerado.' }}
+                Ele não será selado como atual.</p>
+            <div class="inline">
+                <form method="post" action="{{ route('gv.analyses.retry', $run) }}">@csrf<input type="hidden" name="refresh" value="1">
+                    <button class="btn btn-sm btn-primary" type="submit">Gerar o plano de novo com os achados revisados</button></form>
+                @if ($pending === 0)
+                    <form method="post" action="{{ route('gv.cases.conclude', $case) }}">@csrf
+                        <input type="hidden" name="version" value="{{ $run->review_version }}"><input type="hidden" name="omit_plan" value="1">
+                        <button class="btn btn-sm" type="submit">Concluir sem o plano antigo</button></form>
+                @endif
+            </div>
+        </div>
+    @endif
     @if ($sealed && $lastSnapshot)
         <p class="muted small">Versão selada v{{ $lastSnapshot['version'] }} por {{ $lastSnapshot['reviewer']['name'] }} em {{ \Illuminate\Support\Carbon::parse($lastSnapshot['sealed_at'])->timezone('America/Sao_Paulo')->format('d/m/Y H:i') }}.</p>
     @endif
