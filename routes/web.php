@@ -76,6 +76,12 @@ Route::prefix(config('govision.path_prefix'))->name('gv.')->group(function () {
         Route::post('casos/{case}/fases/{number}/selar', [CasePhasesController::class, 'seal'])->whereNumber('case')->whereNumber('number')->name('cases.phases.seal');
         Route::post('casos/{case}/fases/{number}/descartar', [CasePhasesController::class, 'discard'])->whereNumber('case')->whereNumber('number')->name('cases.phases.discard');
 
+        // Experimento, fase 3: DICOM e visualizador com marcações versionadas.
+        Route::get('casos/{case}/exames/{exam}/visualizar', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'show'])->whereNumber('case')->whereNumber('exam')->name('cases.viewer');
+        Route::get('arquivos/exames/{exam}/dicom', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'source'])->whereNumber('exam')->name('files.dicom');
+        Route::get('arquivos/exames/{exam}/marcas', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'marks'])->whereNumber('exam')->name('exams.marks');
+        Route::post('arquivos/exames/{exam}/marcas', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'saveMarks'])->whereNumber('exam')->middleware('throttle:60,1')->name('exams.marks.save');
+
         Route::get('arquivos/exames/{exam}/original', [FileController::class, 'original'])->whereNumber('exam')->name('files.original');
         Route::get('arquivos/analises/{analysis}/anotada', [FileController::class, 'annotated'])->whereNumber('analysis')->name('files.annotated');
         Route::get('arquivos/analises/{analysis}/figuras/{figure}', [FileController::class, 'figure'])->whereNumber('analysis')->where('figure', '[a-f0-9]{64}')->name('files.figure');

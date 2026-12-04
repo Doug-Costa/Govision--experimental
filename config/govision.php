@@ -31,6 +31,17 @@ return [
         'mimes' => ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'],
     ],
 
+    // DICOM (fase 3 do experimento): Orthanc privado guarda o original; a exibição é um PNG derivado.
+    'dicom' => [
+        'enabled' => (bool) env('GOVISION_DICOM_ENABLED', false),
+        'url' => env('GOVISION_ORTHANC_URL', 'http://127.0.0.1:9'),
+        'user' => env('GOVISION_ORTHANC_USER', 'govision'),
+        'password_file' => env('GOVISION_ORTHANC_PASSWORD_FILE'),
+        'timeout' => (int) env('GOVISION_ORTHANC_TIMEOUT', 30),
+        // Limitado também pelo upload_max_filesize do PHP do contêiner.
+        'max_bytes' => (int) env('GOVISION_DICOM_MAX_BYTES', 12 * 1024 * 1024),
+    ],
+
     // Cópia de trabalho enviada ao provedor: reencodada (sem EXIF/metadados) e reduzida.
     'working_copy' => [
         'max_side' => (int) env('GOVISION_WORKING_MAX_SIDE', 2048),

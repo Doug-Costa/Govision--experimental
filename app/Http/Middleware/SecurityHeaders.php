@@ -23,7 +23,12 @@ final class SecurityHeaders
         // desenvolvimento, imagens do portal de outra origem.
         $portal = (string) config('govision_portal.origin');
         $img = "'self' data: blob:".($portal !== '' ? ' '.$portal : '');
-        $h->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src {$img}; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'");
+        // Visualizador (experimento, fase 3): decodificadores em WebAssembly e workers do Cornerstone3D;
+        // as anotações SVG usam atributo style. Só nessa página.
+        $viewer = $request->routeIs('gv.cases.viewer');
+        $script = $viewer ? "'self' 'wasm-unsafe-eval'" : "'self'";
+        $extra = $viewer ? " worker-src 'self' blob:; style-src-attr 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;" : '';
+        $h->set('Content-Security-Policy', "default-src 'self'; script-src {$script}; style-src 'self' https://fonts.googleapis.com; img-src {$img}; font-src 'self' https://fonts.gstatic.com; connect-src 'self';{$extra} frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'");
 
         return $response;
     }

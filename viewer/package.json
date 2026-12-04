@@ -1,0 +1,16 @@
+{
+  "name": "govision-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@cornerstonejs/core": "^5.28.0",
+    "@cornerstonejs/dicom-image-loader": "^5.28.0",
+    "@cornerstonejs/tools": "^5.28.0",
+    "events": "^3.3.0",
+    "url": "^0.11.4",
+    "vite": "^8.4.1"
+  }
+}

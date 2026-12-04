@@ -563,3 +563,28 @@ body.dg .content { padding: 18px 28px 48px; max-width: 1340px; width: 100%; marg
 .steps-inline .is-done { color: #1f7a44; }
 .seal-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-color: var(--brand-line); background: var(--brand-soft); }
 .anchor { display: block; position: relative; top: -80px; }
+
+/* Experimento, fase 3: visualizador DICOM com marcações versionadas */
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.viewer-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.viewer-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.viewer-toolbar .is-on { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.viewer-sep { width: 1px; height: 22px; background: #d0d7de; margin: 0 4px; }
+.viewer-hint { font-size: 12px; margin-left: auto; }
+.viewer-canvas { width: 100%; height: 72vh; min-height: 420px; background: #000; border-radius: 10px; overflow: hidden; position: relative; }
+.viewer-side { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 14px; }
+.viewer-side h3 { margin: 4px 0 0; font-size: 15px; }
+.viewer-calib { border-radius: 8px; padding: 8px 10px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
+.viewer-calib.is-declared { background: #fff8e6; border: 1px solid #f2d28b; }
+.viewer-calib.is-none { background: #f3f5f8; border: 1px solid #dde3ea; }
+.viewer-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 38vh; overflow: auto; }
+.mark-row { display: grid; grid-template-columns: 1fr 56px auto; gap: 6px; align-items: center; border-bottom: 1px solid #eef1f4; padding-bottom: 8px; }
+.mark-head { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 13px; }
+.mark-measure { font-variant-numeric: tabular-nums; color: #8a5a00; }
+.viewer-status { font-size: 12.5px; margin: 0; }
+.viewer-status.ok { color: #1a7f37; } .viewer-status.warn { color: #9a6700; } .viewer-status.err { color: #cf222e; }
+.viewer-tech { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; margin: 6px 0 0; color: #57606a; }
+.viewer-tech dd { margin: 0; }
+.viewer-fallback { max-width: 100%; border-radius: 10px; }
+.pill-dicom { background: #eef4ff; color: #1f4fb3; }
+@media (max-width: 960px) { .viewer { grid-template-columns: 1fr; } }

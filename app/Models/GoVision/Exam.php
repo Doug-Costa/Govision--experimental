@@ -13,7 +13,8 @@ class Exam extends Model
     protected $table = 'gv_exams';
 
     protected $fillable = ['owner_id', 'case_id', 'modality', 'acquired_on', 'region', 'laterality', 'view', 'description',
-        'sha256', 'mime', 'bytes', 'width', 'height', 'is_sample', 'idempotency_key'];
+        'sha256', 'mime', 'bytes', 'width', 'height', 'is_sample', 'idempotency_key',
+        'source_format', 'dicom', 'orthanc_id', 'source_sha256'];
 
     // Caso longitudinal (04/12/2026). Só a panorâmica tem análise automatizada verificada;
     // as demais ficam com "Revisão manual disponível" até o adaptador ser habilitado.
@@ -39,7 +40,7 @@ class Exam extends Model
 
     protected function casts(): array
     {
-        return ['is_sample' => 'boolean', 'acquired_on' => 'date', 'description' => 'encrypted'];
+        return ['is_sample' => 'boolean', 'acquired_on' => 'date', 'description' => 'encrypted', 'dicom' => 'encrypted:array'];
     }
 
     public function caseFile(): BelongsTo
@@ -183,6 +184,30 @@ class Exam extends Model
         $ext = config('govision.upload.mimes')[$this->mime] ?? 'bin';
 
         return $this->dir().'/original.'.$ext;
+    }
+
+    public function isDicom(): bool
+    {
+        return $this->source_format === 'dicom';
+    }
+
+    // Original DICOM guardado ao lado da imagem de exibição (original.png).
+    public function dicomPath(): string
+    {
+        return $this->dir().'/source.dcm';
+    }
+
+    public function marks(): HasMany
+    {
+        return $this->hasMany(ExamMark::class, 'exam_id')->orderByDesc('version');
+    }
+
+    // Espaçamento declarado no DICOM (mm/pixel [linha, coluna]); null = sem calibração.
+    public function spacing(): ?array
+    {
+        $d = $this->dicom ?? [];
+
+        return $d['pixel_spacing'] ?? $d['imager_pixel_spacing'] ?? null;
     }
 
     public function runDir(int $runId): string

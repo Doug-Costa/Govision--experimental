@@ -22,6 +22,7 @@ class GoVisionServiceProvider extends ServiceProvider
             $app->make(\Illuminate\Session\SessionManager::class),
             fn () => $app->make(\Illuminate\Contracts\Cache\Factory::class),
         ));
+        $this->app->bind(\App\GoVision\Dicom\OrthancClient::class, fn () => \App\GoVision\Dicom\OrthancClient::fromConfig());
         $this->app->bind(Authenticator::class, fn () => match (config('govision.auth.driver')) {
             'core' => new CoreAuthenticator,
             default => new LocalAuthenticator,

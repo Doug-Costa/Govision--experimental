@@ -32,3 +32,5 @@ Thumbs.db
 /storage/app/
 /storage/logs/
 /storage/framework/
+/viewer/node_modules
+/public/viewer

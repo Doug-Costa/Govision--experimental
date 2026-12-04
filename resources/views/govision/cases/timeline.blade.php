@@ -87,6 +87,10 @@
                     @if ($e->modality !== 'panoramic' && $contextPano)
                         <a class="small" href="{{ route('gv.cases.compare', [$case, 'a' => $contextPano->id, 'b' => $e->id, 'modo' => 'contexto']) }}">Ver ao lado da panorâmica #{{ $contextPano->id }}</a>
                     @endif
+                    @if ($e->isDicom())
+                        <div class="small"><span class="pill pill-dicom">DICOM {{ $e->dicom['modality'] ?? '' }}</span>
+                            <a href="{{ route('gv.cases.viewer', [$case, $e->id]) }}">Abrir no visualizador e marcar</a></div>
+                    @endif
                     <div class="small">
                         @if ($run)
                             Análise: {{ ['ready_for_review' => 'pronta para revisão', 'rejected' => 'imagem recusada na triagem'][$run->status] ?? $run->status }}
@@ -198,8 +202,9 @@
                 <fieldset class="batch-row">
                     <legend class="small">Arquivo {{ $i + 1 }}</legend>
                     <div class="inline">
-                        <label class="field"><span>Arquivo</span><input type="file" name="files[{{ $i }}]" accept="image/jpeg,image/png,image/webp"></label>
+                        <label class="field"><span>Arquivo</span><input type="file" name="files[{{ $i }}]" accept="image/jpeg,image/png,image/webp{{ config('govision.dicom.enabled') ? ',.dcm,application/dicom' : '' }}"></label>
                         <label class="field"><span>Tipo</span><select class="input input-sm" name="meta[{{ $i }}][modality]">
+                            @if (config('govision.dicom.enabled'))<option value="" @selected(old("meta.$i.modality") === '')>Automático (só DICOM)</option>@endif
                             @foreach ($mods as $k => $label)<option value="{{ $k }}" @selected(old("meta.$i.modality", 'periapical') === $k)>{{ $label }}</option>@endforeach
                         </select></label>
                         <label class="field"><span>Data de aquisição</span><input class="input input-sm" type="date" name="meta[{{ $i }}][acquired_on]" value="{{ old("meta.$i.acquired_on") }}"></label>

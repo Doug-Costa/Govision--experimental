@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers\GoVision;
 
+use App\GoVision\Dicom\DicomHeader;
+use App\GoVision\Dicom\DicomImport;
+use App\GoVision\Dicom\DicomImporter;
+use App\GoVision\Dicom\DicomRejected;
 use App\GoVision\Messages;
 use App\GoVision\Upload\ImageInspector;
 use App\GoVision\Upload\UploadRejected;
@@ -47,7 +51,7 @@ class CaseItemsController extends Controller
 
     // POST /casos/{case}/anexos — files[i] + meta[i][modality|acquired_on|region|laterality|view|description].
     // Cada arquivo é validado e gravado de forma independente: um erro não derruba os demais.
-    public function attach(Request $request, int $case, ImageInspector $inspector)
+    public function attach(Request $request, int $case, ImageInspector $inspector, DicomImporter $importer)
     {
         $c = $this->owned($request, CaseFile::class, $case);
         // Índices preservados: a linha i do formulário casa files[i] com meta[i] (linhas vazias são puladas).
@@ -66,18 +70,34 @@ class CaseItemsController extends Controller
         $results = [];
         foreach ($files as $i => $file) {
             $name = mb_substr((string) $file?->getClientOriginalName(), 0, 80);
-            [$data, $errors] = Exam::normalizeMeta(is_array($meta[$i] ?? null) ? $meta[$i] : []);
-            if ($errors) {
-                $results[] = ['file' => $name, 'ok' => false, 'message' => implode(' ', $errors)];
-
-                continue;
-            }
+            $rowMeta = is_array($meta[$i] ?? null) ? $meta[$i] : [];
             try {
-                $img = $inspector->inspectUpload($file);
-                [$exam, $created] = $this->store($c, $img, $data, $batch ? 'b'.$batch.'-'.$i : null);
+                $bytes = $this->readUpload($file);
+                $dicom = null;
+                if (DicomHeader::looksLikeDicom($bytes)) {
+                    if (! config('govision.dicom.enabled')) {
+                        throw new DicomRejected('DICOM_DISABLED');
+                    }
+                    $dicom = $importer->import($bytes);
+                    // Campos vazios do formulário recebem o que o cabeçalho DICOM informa.
+                    if (($rowMeta['modality'] ?? '') === '' && $dicom->modality) {
+                        $rowMeta['modality'] = $dicom->modality;
+                    }
+                    if (($rowMeta['acquired_on'] ?? '') === '' && $dicom->studyDate) {
+                        $rowMeta['acquired_on'] = $dicom->studyDate;
+                    }
+                }
+                [$data, $errors] = Exam::normalizeMeta($rowMeta);
+                if ($errors) {
+                    $results[] = ['file' => $name, 'ok' => false, 'message' => implode(' ', $errors)];
+
+                    continue;
+                }
+                $img = $dicom ? $dicom->display : $inspector->inspectBytes($bytes);
+                [$exam, $created] = $this->store($c, $img, $data, $batch ? 'b'.$batch.'-'.$i : null, $dicom);
                 $results[] = ['file' => $name, 'ok' => true, 'exam_id' => $exam->id, 'created' => $created,
-                    'message' => $exam->modalityLabel().' · '.$exam->acquiredLabel()];
-            } catch (UploadRejected $e) {
+                    'message' => $exam->modalityLabel().' · '.$exam->acquiredLabel().($dicom ? ' · DICOM' : '')];
+            } catch (UploadRejected|DicomRejected $e) {
                 $results[] = ['file' => $name, 'ok' => false, 'message' => Messages::for($e->errorCode)['message']];
             }
         }
@@ -107,15 +127,37 @@ class CaseItemsController extends Controller
         return redirect()->route('gv.cases.timeline', $c)->with('status', 'Dados do arquivo #'.$e->id.' atualizados.');
     }
 
-    private function store(CaseFile $c, $img, array $data, ?string $key): array
+    // Mesmas regras do ImageInspector para transferência e tamanho; o DICOM tem limite próprio.
+    private function readUpload(?\Illuminate\Http\UploadedFile $file): string
+    {
+        if ($file === null) {
+            throw new UploadRejected('UPLOAD_INTERRUPTED');
+        }
+        if (! $file->isValid()) {
+            throw new UploadRejected(match ($file->getError()) {
+                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'UPLOAD_TOO_LARGE',
+                UPLOAD_ERR_PARTIAL, UPLOAD_ERR_NO_FILE => 'UPLOAD_INTERRUPTED',
+                default => 'UPLOAD_UNREADABLE',
+            });
+        }
+        $size = $file->getSize();
+        $max = max(config('govision.upload.max_bytes'), config('govision.dicom.enabled') ? config('govision.dicom.max_bytes') : 0);
+        if ($size === false || $size > $max) {
+            throw new UploadRejected('UPLOAD_TOO_LARGE');
+        }
+
+        return (string) file_get_contents($file->getRealPath());
+    }
+
+    private function store(CaseFile $c, $img, array $data, ?string $key, ?DicomImport $dicom = null): array
     {
         $disk = Storage::disk(config('govision.disk'));
 
-        return DB::transaction(function () use ($c, $img, $data, $key, $disk) {
+        return DB::transaction(function () use ($c, $img, $data, $key, $disk, $dicom) {
             if ($key !== null) {
                 $existing = Exam::where('owner_id', $c->owner_id)->where('case_id', $c->id)->where('idempotency_key', $key)->lockForUpdate()->first();
                 if ($existing) {
-                    if (! hash_equals($existing->sha256, $img->sha256)) {
+                    if (! hash_equals((string) ($dicom ? $existing->source_sha256 : $existing->sha256), $dicom ? $dicom->sourceSha256 : $img->sha256)) {
                         throw new UploadRejected('UPLOAD_CONFLICT');
                     }
 
@@ -125,10 +167,13 @@ class CaseItemsController extends Controller
             $exam = Exam::create($data + [
                 'owner_id' => $c->owner_id, 'case_id' => $c->id, 'sha256' => $img->sha256, 'mime' => $img->mime,
                 'bytes' => strlen($img->bytes), 'width' => $img->width, 'height' => $img->height, 'idempotency_key' => $key,
-            ]);
+            ] + ($dicom ? ['source_format' => 'dicom', 'dicom' => $dicom->meta, 'orthanc_id' => $dicom->orthancId, 'source_sha256' => $dicom->sourceSha256] : []));
             $disk->put($exam->originalPath(), $img->bytes);
+            if ($dicom) {
+                $disk->put($exam->dicomPath(), $dicom->source);
+            }
             // Histórico sem dados pessoais: só IDs, tipo e data de aquisição.
-            $c->log('item_attached', ['exam_id' => $exam->id, 'modality' => $exam->modality, 'acquired_on' => $data['acquired_on']]);
+            $c->log('item_attached', ['exam_id' => $exam->id, 'modality' => $exam->modality, 'acquired_on' => $data['acquired_on'], 'format' => $dicom ? 'dicom' : 'image']);
 
             return [$exam, true];
         });
