@@ -18,6 +18,7 @@
         <div class="actions">
             <a class="btn" href="{{ route('gv.patients.show', $case->patient_id) }}">Ver ficha do paciente</a>
             <a class="btn" href="{{ route('gv.cases.phases', $case) }}">Fases e memória</a>
+            <a class="btn" href="{{ route('gv.cases.volumes', $case) }}">Volumes 3D</a>
             @if ($analysisExam)
                 <a class="btn btn-primary" href="{{ route('gv.cases.show', $case) }}">Abrir avaliação atual</a>
             @else

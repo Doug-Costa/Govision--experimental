@@ -82,6 +82,14 @@ Route::prefix(config('govision.path_prefix'))->name('gv.')->group(function () {
         Route::get('arquivos/exames/{exam}/marcas', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'marks'])->whereNumber('exam')->name('exams.marks');
         Route::post('arquivos/exames/{exam}/marcas', [\App\Http\Controllers\GoVision\ExamViewerController::class, 'saveMarks'])->whereNumber('exam')->middleware('throttle:60,1')->name('exams.marks.save');
 
+        // Experimento, fase 4: volumes 3D e tarefas no 3D Slicer.
+        Route::get('casos/{case}/3d', [\App\Http\Controllers\GoVision\VolumesController::class, 'index'])->whereNumber('case')->name('cases.volumes');
+        Route::get('casos/{case}/3d/estado', [\App\Http\Controllers\GoVision\VolumesController::class, 'status'])->whereNumber('case')->name('cases.volumes.status');
+        Route::post('casos/{case}/volumes', [\App\Http\Controllers\GoVision\VolumesController::class, 'store'])->whereNumber('case')->middleware('throttle:10,1')->name('cases.volumes.store');
+        Route::post('volumes/{volume}/superficie', [\App\Http\Controllers\GoVision\VolumesController::class, 'surface'])->whereNumber('volume')->middleware('throttle:10,1')->name('volumes.surface');
+        Route::get('arquivos/volumes/{volume}/previa', [\App\Http\Controllers\GoVision\VolumesController::class, 'preview'])->whereNumber('volume')->name('files.volume.preview');
+        Route::get('arquivos/slicer/{job}/{name}', [\App\Http\Controllers\GoVision\VolumesController::class, 'jobFile'])->whereNumber('job')->where('name', '[a-z.]{5,20}')->name('files.slicer');
+
         Route::get('arquivos/exames/{exam}/original', [FileController::class, 'original'])->whereNumber('exam')->name('files.original');
         Route::get('arquivos/analises/{analysis}/anotada', [FileController::class, 'annotated'])->whereNumber('analysis')->name('files.annotated');
         Route::get('arquivos/analises/{analysis}/figuras/{figure}', [FileController::class, 'figure'])->whereNumber('analysis')->where('figure', '[a-f0-9]{64}')->name('files.figure');

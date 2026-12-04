@@ -21,6 +21,7 @@
                 · {{ $phases->where('status', 'sealed')->count() }} {{ $phases->where('status', 'sealed')->count() === 1 ? 'fase selada' : 'fases seladas' }}</p></div>
         <div class="actions">
             <a class="btn" href="{{ route('gv.cases.timeline', $case) }}">Exames, notas e linha do tempo</a>
+            <a class="btn" href="{{ route('gv.cases.volumes', $case) }}">Volumes 3D</a>
             @if ($open)
                 <a class="btn btn-primary" href="{{ route('gv.cases.phases.show', [$case, $open->number]) }}">Continuar fase {{ $open->number }}</a>
             @else

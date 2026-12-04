@@ -42,6 +42,17 @@ return [
         'max_bytes' => (int) env('GOVISION_DICOM_MAX_BYTES', 12 * 1024 * 1024),
     ],
 
+    // 3D Slicer (fase 4 do experimento): executor em contêiner, só tarefas de lista fechada.
+    'slicer' => [
+        'enabled' => (bool) env('GOVISION_SLICER_ENABLED', false),
+        'url' => env('GOVISION_SLICER_URL', 'http://127.0.0.1:9'),
+        'token_file' => env('GOVISION_SLICER_TOKEN_FILE'),
+        'timeout' => (int) env('GOVISION_SLICER_TIMEOUT', 60),
+        'poll_seconds' => (int) env('GOVISION_SLICER_POLL_SECONDS', 3),
+        'max_wait_seconds' => (int) env('GOVISION_SLICER_MAX_WAIT', 1800),
+        'max_bytes' => (int) env('GOVISION_VOLUME_MAX_BYTES', 400 * 1024 * 1024),
+    ],
+
     // Cópia de trabalho enviada ao provedor: reencodada (sem EXIF/metadados) e reduzida.
     'working_copy' => [
         'max_side' => (int) env('GOVISION_WORKING_MAX_SIDE', 2048),
