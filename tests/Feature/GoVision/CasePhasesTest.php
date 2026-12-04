@@ -208,4 +208,15 @@ class CasePhasesTest extends TestCase
         $this->assertSame(['lesao-no-36'], $out['plan_items'][0]['problem_keys']);
         $this->assertSame(['proposed', 1], [$out['plan_items'][0]['status'], $out['plan_items'][0]['sequence']]);
     }
+
+    public function test_internal_ids_do_not_leak_into_clinical_text(): void
+    {
+        $k = str_repeat('k', 32);
+        $out = (new ConsolidationValidator)->validate(['schema_version' => '1', 'summary' => "Sensibilidade ao frio (registro $k). Ver $k.", 'evolution' => '',
+            'problems' => [['key' => 'a', 'title' => 'Problema', 'teeth' => [], 'status' => 'new', 'certainty' => 'descriptive', 'description' => "Base: nota $k", 'basis' => []]],
+            'image_observations' => [], 'plan_items' => [], 'limitations' => [], 'missing_information' => []],
+            ['question' => '', 'exams' => [], 'notes' => []], CaseMemory::empty());
+        $this->assertSame('Sensibilidade ao frio. Ver informação clínica.', $out['summary']);
+        $this->assertStringNotContainsString($k, $out['problems'][0]['description']);
+    }
 }

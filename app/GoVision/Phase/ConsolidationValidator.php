@@ -91,10 +91,19 @@ final class ConsolidationValidator
                 'certainty' => ($o['certainty'] ?? '') === 'descriptive' ? 'descriptive' : 'indeterminate'];
         }
 
+        // Identificadores internos (note_key de 32 caracteres) não aparecem no texto clínico.
+        $scrub = fn (string $s) => trim(preg_replace(['/\s*\((?:[^()]{0,24}\s)?[a-z0-9]{32}\)/', '/\b[a-z0-9]{32}\b/'], ['', 'informação clínica'], $s));
+        foreach ($problems as $k => $p) {
+            $problems[$k]['description'] = $scrub($p['description']);
+        }
+        foreach ($plan as $k => $i) {
+            $plan[$k]['rationale'] = $scrub($i['rationale']);
+        }
+
         return [
             'schema_version' => ConsolidationContract::VERSION,
-            'summary' => self::text($out['summary'] ?? '', 3000),
-            'evolution' => self::text($out['evolution'] ?? '', 3000),
+            'summary' => $scrub(self::text($out['summary'] ?? '', 3000)),
+            'evolution' => $scrub(self::text($out['evolution'] ?? '', 3000)),
             'problems' => array_values($problems),
             'image_observations' => $obs,
             'plan_items' => array_values($plan),
