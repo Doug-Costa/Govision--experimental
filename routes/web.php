@@ -5,6 +5,7 @@ use App\Http\Controllers\GoVision\AuthController;
 use App\Http\Controllers\GoVision\CaseController;
 use App\Http\Controllers\GoVision\CaseItemsController;
 use App\Http\Controllers\GoVision\CaseNotesController;
+use App\Http\Controllers\GoVision\CasePhasesController;
 use App\Http\Controllers\GoVision\CompareController;
 use App\Http\Controllers\GoVision\ExamController;
 use App\Http\Controllers\GoVision\FileController;
@@ -63,6 +64,17 @@ Route::prefix(config('govision.path_prefix'))->name('gv.')->group(function () {
         Route::post('casos/{case}/informacoes', [CaseNotesController::class, 'store'])->whereNumber('case')->middleware('throttle:30,1')->name('cases.notes.store');
         Route::post('casos/{case}/informacoes/{note}/revisar', [CaseNotesController::class, 'revise'])->whereNumber('case')->where('note', '[a-z0-9]{32}')->middleware('throttle:30,1')->name('cases.notes.revise');
         Route::post('casos/{case}/reabrir', [CaseController::class, 'reopen'])->whereNumber('case')->name('cases.reopen');
+        // Experimento, fase 2: caso com hash próprio, fases consolidadas (GPT + GoIntelligence) e memória.
+        Route::get('c/{uid}', [CasePhasesController::class, 'byUid'])->where('uid', 'cs_[0-9a-z]{26}')->name('cases.uid');
+        Route::get('casos/{case}/fases', [CasePhasesController::class, 'index'])->whereNumber('case')->name('cases.phases');
+        Route::get('casos/{case}/fases/nova', [CasePhasesController::class, 'create'])->whereNumber('case')->name('cases.phases.create');
+        Route::post('casos/{case}/fases', [CasePhasesController::class, 'store'])->whereNumber('case')->middleware('throttle:10,1')->name('cases.phases.store');
+        Route::get('casos/{case}/fases/{number}', [CasePhasesController::class, 'show'])->whereNumber('case')->whereNumber('number')->name('cases.phases.show');
+        Route::get('casos/{case}/fases/{number}/estado', [CasePhasesController::class, 'status'])->whereNumber('case')->whereNumber('number')->name('cases.phases.status');
+        Route::post('casos/{case}/fases/{number}/refazer', [CasePhasesController::class, 'regenerate'])->whereNumber('case')->whereNumber('number')->middleware('throttle:10,1')->name('cases.phases.regenerate');
+        Route::post('casos/{case}/fases/{number}/buscar', [CasePhasesController::class, 'retryEvidence'])->whereNumber('case')->whereNumber('number')->middleware('throttle:10,1')->name('cases.phases.retry');
+        Route::post('casos/{case}/fases/{number}/selar', [CasePhasesController::class, 'seal'])->whereNumber('case')->whereNumber('number')->name('cases.phases.seal');
+        Route::post('casos/{case}/fases/{number}/descartar', [CasePhasesController::class, 'discard'])->whereNumber('case')->whereNumber('number')->name('cases.phases.discard');
 
         Route::get('arquivos/exames/{exam}/original', [FileController::class, 'original'])->whereNumber('exam')->name('files.original');
         Route::get('arquivos/analises/{analysis}/anotada', [FileController::class, 'annotated'])->whereNumber('analysis')->name('files.annotated');

@@ -34,5 +34,9 @@ class GoVisionServiceProvider extends ServiceProvider
             'v6' => new V6EvidenceConnector,
             default => new FixtureEvidenceConnector,
         });
+        $this->app->bind(\App\GoVision\Phase\ConsolidationProvider::class, fn () => match (config('govision.phase.driver')) {
+            'openai' => new \App\GoVision\Phase\OpenAiConsolidationProvider,
+            default => new \App\GoVision\Phase\FakeConsolidationProvider,
+        });
     }
 }

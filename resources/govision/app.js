@@ -463,3 +463,16 @@
     link?.addEventListener('change', () => { if (link.checked && panels[0]) set(panels[0], panels[0].s, panels[0].x, panels[0].y); });
   }
 })();
+
+/* Fases do caso: acompanha o andamento e recarrega quando a consolidação termina. */
+(() => {
+  'use strict';
+  const box = document.querySelector('[data-phase-poll]');
+  if (!box) return;
+  const url = box.getAttribute('data-phase-poll');
+  const tick = () => fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && !d.busy) { window.location.reload(); } else { setTimeout(tick, 4000); } })
+    .catch(() => setTimeout(tick, 8000));
+  setTimeout(tick, 3000);
+})();

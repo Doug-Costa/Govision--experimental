@@ -17,6 +17,7 @@
             <p class="muted">{{ $case->patient->name }} · {{ $total }} {{ $total === 1 ? 'arquivo' : 'arquivos' }} no caso</p></div>
         <div class="actions">
             <a class="btn" href="{{ route('gv.patients.show', $case->patient_id) }}">Ver ficha do paciente</a>
+            <a class="btn" href="{{ route('gv.cases.phases', $case) }}">Fases e memória</a>
             @if ($analysisExam)
                 <a class="btn btn-primary" href="{{ route('gv.cases.show', $case) }}">Abrir avaliação atual</a>
             @else

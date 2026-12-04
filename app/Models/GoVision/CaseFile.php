@@ -13,6 +13,31 @@ class CaseFile extends Model
 
     protected $fillable = ['owner_id', 'patient_id', 'title', 'clinical_question', 'status', 'reviewed_at'];
 
+    // Identidade pública própria do caso (cs_ + ULID). Identifica; não autoriza:
+    // o acesso continua conferido pelo dono em toda rota.
+    protected static function booted(): void
+    {
+        static::creating(function (self $c) {
+            $c->uid ??= 'cs_'.\Illuminate\Support\Str::lower((string) \Illuminate\Support\Str::ulid());
+        });
+    }
+
+    public function phases(): HasMany
+    {
+        return $this->hasMany(CasePhase::class, 'case_id')->orderBy('number');
+    }
+
+    // Memória do caso = memória selada da fase mais recente (vazia antes da primeira).
+    public function lastSealedPhase(): ?CasePhase
+    {
+        return $this->hasMany(CasePhase::class, 'case_id')->where('status', CasePhase::SEALED)->orderByDesc('number')->first();
+    }
+
+    public function memory(): array
+    {
+        return $this->lastSealedPhase()?->memory_after ?? \App\GoVision\Phase\CaseMemory::empty();
+    }
+
     protected function casts(): array
     {
         return ['clinical_question' => 'encrypted', 'reviewed_at' => 'datetime'];

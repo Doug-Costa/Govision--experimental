@@ -35,6 +35,7 @@
         <!-- Testes nunca usam GPT, Intelligence ou Core reais, mesmo com o .env do experimento ligado a eles. -->
         <env name="GOVISION_VISUAL_DRIVER" value="fake" force="true"/>
         <env name="GOVISION_EVIDENCE_DRIVER" value="fixture" force="true"/>
+        <env name="GOVISION_PHASE_DRIVER" value="fake" force="true"/>
         <env name="GOVISION_AUTH_DRIVER" value="local" force="true"/>
         <env name="GOVISION_PROVIDER_KEY_FILE" value="" force="true"/>
         <env name="GOVISION_EVIDENCE_KEY_FILE" value="" force="true"/>

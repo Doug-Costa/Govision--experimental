@@ -49,6 +49,15 @@ return [
         'image_detail' => 'high',
     ],
 
+    // Fase do caso: consolidação integrada (GPT) antes da busca no acervo.
+    // Usa endpoint, chave e proxy do provedor visual; fake = determinística, sem custo.
+    'phase' => [
+        'driver' => env('GOVISION_PHASE_DRIVER', 'fake'),
+        'model' => env('GOVISION_PHASE_MODEL', env('GOVISION_VISUAL_MODEL', 'cx/gpt-6-astra')),
+        'timeout' => (int) env('GOVISION_PHASE_TIMEOUT', 180),
+        'max_response_bytes' => 1024 * 1024,
+    ],
+
     'evidence' => [
         // fixture: síntese demonstrativa rotulada; v6: POST /govision/evidence (endpoint próprio).
         'driver' => env('GOVISION_EVIDENCE_DRIVER', 'fixture'),

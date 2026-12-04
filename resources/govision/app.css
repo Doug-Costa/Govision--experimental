@@ -513,3 +513,53 @@ body.dg .content { padding: 18px 28px 48px; max-width: 1340px; width: 100%; marg
 /* GV-01: plano gerado para outras entradas */
 .pill-warn { background: #fff4e0; color: #8a4b00; border: 1px solid #f0c27a; }
 .plan-stale .inline { gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+
+/* Fases do caso: memória, odontograma vivo e trilho de fases */
+.d-block { display: block; }
+.mono, .case-uid { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+.case-uid { background: #ececf1; border-radius: 6px; padding: 1px 6px; color: var(--muted); }
+.phase-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.phase-main { display: flex; flex-direction: column; gap: 16px; }
+.phase-rail { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; position: sticky; top: 76px; }
+@media (max-width: 1000px) { .phase-layout { grid-template-columns: 1fr; } .phase-rail { position: static; } }
+.rail { list-style: none; margin: 8px 0 0; padding: 0; border-left: 2px solid var(--line); }
+.rail-item { margin: 0 0 12px; padding-left: 14px; position: relative; }
+.rail-item a { display: flex; gap: 10px; text-decoration: none; }
+.rail-num { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; margin-left: -28px; background: #fff; border: 2px solid var(--line); }
+.rail-item.is-sealed .rail-num { border-color: var(--brand); color: var(--brand); }
+.rail-item.is-open .rail-num { border-style: dashed; }
+.odontogram { padding: 12px 0 4px; }
+.odo-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
+.odo-mid { width: 10px; border-left: 2px solid var(--line); margin: 0 4px; }
+.odo-tooth { width: 34px; height: 40px; border-radius: 8px 8px 12px 12px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 12px; text-decoration: none; color: var(--muted); }
+.odo-row:last-of-type .odo-tooth { border-radius: 12px 12px 8px 8px; }
+.odo-tooth[aria-disabled="true"] { pointer-events: none; }
+.odo-tooth.is-active, .odo-key.is-active { background: #fde4ea; border-color: var(--brand); color: var(--brand); font-weight: 700; }
+.odo-tooth.is-monitoring, .odo-key.is-monitoring { background: #fff4e0; border-color: #e0a340; color: #8a4b00; font-weight: 700; }
+.odo-tooth.is-resolved, .odo-key.is-resolved { background: #e6f6ec; border-color: #4caf73; color: #1f7a44; }
+.odo-tooth.is-plan, .odo-key.is-plan { border: 2px dashed #5ab4ff; color: #1e6fb8; }
+.odo-legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 6px; }
+.odo-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); margin-right: 5px; vertical-align: -1px; }
+.mem-problem, .phase-problem { border-top: 1px solid var(--line); padding: 10px 0; }
+.mem-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mem-history { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 4px 0 0; color: var(--muted); }
+.tooth-chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 0 6px; border-radius: 6px; background: #eef4ff; color: #1e4fa8; margin-left: 2px; }
+.state-chip { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #ececf1; color: #4b4c5a; }
+.state-active, .change-new, .change-worsened { background: #fde4ea; color: var(--brand); }
+.state-monitoring, .change-improved, .change-persisting { background: #fff4e0; color: #8a4b00; }
+.state-resolved, .change-resolved { background: #e6f6ec; color: #1f7a44; }
+.plan-row { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--line); padding: 10px 0; }
+.plan-seq { flex: 0 0 26px; height: 26px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 700; display: grid; place-items: center; font-size: 13px; }
+.state-row-done .plan-seq { background: #e6f6ec; color: #1f7a44; }
+.state-row-discontinued { opacity: .6; }
+.pick-row { display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding: 10px 0; cursor: pointer; }
+.pick-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #111; flex: 0 0 64px; }
+.input-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.input-list li { display: flex; gap: 8px; align-items: center; }
+.phase-evidence { margin: 4px 0 0; }
+.phase-evidence summary { cursor: pointer; color: #1e4fa8; }
+.steps-inline { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.steps-inline .is-now { color: var(--brand); font-weight: 700; }
+.steps-inline .is-done { color: #1f7a44; }
+.seal-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-color: var(--brand-line); background: var(--brand-soft); }
+.anchor { display: block; position: relative; top: -80px; }

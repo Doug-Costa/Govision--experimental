@@ -229,13 +229,14 @@ class CaseItemsController extends Controller
         }
         $labels = ['case_created' => 'Caso criado', 'exam_uploaded' => 'Exame enviado para análise', 'item_attached' => 'Arquivo incluído no caso',
             'item_metadata_updated' => 'Dados de arquivo corrigidos', 'review_concluded' => 'Revisão concluída e selada', 'review_reopened' => 'Revisão reaberta',
-            'note_added' => 'Informação clínica registrada', 'note_revised' => 'Informação clínica corrigida'];
+            'note_added' => 'Informação clínica registrada', 'note_revised' => 'Informação clínica corrigida',
+            'phase_created' => 'Fase aberta para consolidação', 'phase_sealed' => 'Fase selada e memória atualizada', 'phase_discarded' => 'Rascunho de fase descartado'];
         foreach ($c->events()->limit(200)->get() as $ev) {
             if (! isset($labels[$ev->kind])) {
                 continue;
             }
             $rows[] = ['date' => $ev->created_at->format('Y-m-d H:i:s'), 'kind' => 'event', 'exam' => null,
-                'label' => $labels[$ev->kind].(isset($ev->data['exam_id']) ? ' (#'.$ev->data['exam_id'].')' : '').(isset($ev->data['version']) ? ' · v'.$ev->data['version'] : ''),
+                'label' => $labels[$ev->kind].(isset($ev->data['exam_id']) ? ' (#'.$ev->data['exam_id'].')' : '').(isset($ev->data['version']) ? ' · v'.$ev->data['version'] : '').(isset($ev->data['phase']) ? ' · fase '.$ev->data['phase'] : ''),
                 'when' => $ev->created_at->timezone('America/Sao_Paulo')->format('d/m/Y H:i')];
         }
         usort($rows, fn ($a, $b) => strcmp($b['date'], $a['date']));
