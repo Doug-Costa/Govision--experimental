@@ -17,6 +17,7 @@
         <div><h1>Volumes 3D</h1>
             <p class="muted">{{ $case->title }} · {{ $case->patient->name }} · <span class="case-uid">{{ $case->uid }}</span></p></div>
         <div class="actions">
+            <a class="btn" href="{{ route('gv.cases.studio', $case) }}">Studio do caso</a>
             <a class="btn" href="{{ route('gv.cases.timeline', $case) }}">Exames e linha do tempo</a>
             <a class="btn" href="{{ route('gv.cases.phases', $case) }}">Fases e memória</a>
         </div>

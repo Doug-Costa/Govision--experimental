@@ -23,6 +23,7 @@
             <p class="muted">{{ $case->patient->name }} · Panorâmica 2D · {{ $statusLabel }}</p></div>
         <div class="actions">
             <a class="btn" href="{{ route('gv.patients.show', $case->patient_id) }}">Ver ficha do paciente</a>
+            <a class="btn" href="{{ route('gv.cases.studio', $case) }}">Studio do caso</a>
             <a class="btn" href="{{ route('gv.cases.timeline', $case) }}">Linha do tempo e arquivos</a>
             <a class="btn" href="{{ route('gv.cases.phases', $case) }}">Fases e memória</a>
             @if ($sealed)

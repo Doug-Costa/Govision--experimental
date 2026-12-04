@@ -36,7 +36,7 @@
                 <div><strong>{{ $c->title }}</strong><div class="muted small">{{ $c->patient->name }} · {{ $c->created_at->format('d/m/Y') }}</div></div>
                 <div class="row-actions">
                     @include('govision.partials.status', ['status' => $c->status])
-                    <a class="btn" href="{{ route('gv.cases.show', $c) }}">Abrir caso →</a>
+                    <a class="btn btn-primary" href="{{ route('gv.cases.studio', $c) }}">Abrir no Studio →</a>
                 </div>
             </div>
         @empty

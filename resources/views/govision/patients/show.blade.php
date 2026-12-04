@@ -30,7 +30,7 @@
                 </div>
                 <div class="row-actions">
                     @include('govision.partials.status', ['status' => $c->status])
-                    <a class="btn" href="{{ route('gv.cases.show', $c) }}">Abrir caso →</a>
+                    <a class="btn btn-primary" href="{{ route('gv.cases.studio', $c) }}">Abrir no Studio →</a>
                     @if ($exam)<a class="btn" href="{{ route('gv.files.original', $exam) }}" target="_blank" rel="noopener">Panorâmica</a>@endif
                     @if ($run && $run->status === 'ready_for_review')<a class="btn" href="{{ route('gv.cases.report', $c) }}" target="_blank" rel="noopener">Avaliação</a>@endif
                 </div>

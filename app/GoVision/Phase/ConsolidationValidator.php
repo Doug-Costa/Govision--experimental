@@ -114,7 +114,9 @@ final class ConsolidationValidator
 
     private static function examReviewed(array $inputs, int $id): bool
     {
-        return (bool) (collect($inputs['exams'])->firstWhere('id', $id)['analysis'] ?? null);
+        $e = collect($inputs['exams'])->firstWhere('id', $id);
+
+        return (bool) (($e['analysis'] ?? null) || ($e['cephalometry'] ?? null));
     }
 
     private static function text(mixed $s, int $max): string

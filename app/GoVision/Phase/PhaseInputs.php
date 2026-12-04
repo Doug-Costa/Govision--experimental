@@ -37,6 +37,9 @@ final class PhaseInputs
                     'laterality' => $e->laterality, 'view' => $e->view,
                     'description' => $e->description ? mb_substr(NotesSanitizer::clean($e->description), 0, 600) : null,
                     'analysis' => $run ? self::analysis($run) : null,
+                    // Traçado cefalométrico salvo pelo profissional (só medidas, sem coordenadas).
+                    'cephalometry' => ($t = \App\Models\GoVision\CephTracing::latestFor($e->id)) && $t->measures
+                        ? \App\GoVision\Ceph\CephAnalysis::forPhase($t->measures, $t->version, count($t->points)) : null,
                 ];
             })->all();
 

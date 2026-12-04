@@ -8,7 +8,7 @@ export default defineConfig({
     emptyOutDir: true,
     manifest: true,
     target: 'es2022',
-    rollupOptions: { input: { main: 'src/main.js', surface: 'src/surface.js' } },
+    rollupOptions: { input: { main: 'src/main.js', surface: 'src/surface.js', studio: 'src/studio.js', ceph: 'src/ceph.js' } },
     chunkSizeWarningLimit: 6000,
   },
   worker: { format: 'es' },

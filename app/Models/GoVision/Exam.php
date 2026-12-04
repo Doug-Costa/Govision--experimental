@@ -21,6 +21,7 @@ class Exam extends Model
     public const MODALITIES = [
         'panoramic' => 'Panorâmica',
         'periapical' => 'Periapical',
+        'cephalometric' => 'Telerradiografia (cefalometria)',
         'intraoral_photo' => 'Fotografia intraoral',
         'extraoral_photo' => 'Fotografia extraoral',
         'other' => 'Imagem complementar',

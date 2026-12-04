@@ -176,7 +176,7 @@ class CasePhasesController extends Controller
         return $out;
     }
 
-    private static function evidenceByProblem(CasePhase $phase): array
+    public static function evidenceByProblem(CasePhase $phase): array
     {
         $ev = $phase->evidence;
         if (! $ev) {

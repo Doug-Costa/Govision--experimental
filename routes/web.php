@@ -90,6 +90,13 @@ Route::prefix(config('govision.path_prefix'))->name('gv.')->group(function () {
         Route::get('arquivos/volumes/{volume}/previa', [\App\Http\Controllers\GoVision\VolumesController::class, 'preview'])->whereNumber('volume')->name('files.volume.preview');
         Route::get('arquivos/slicer/{job}/{name}', [\App\Http\Controllers\GoVision\VolumesController::class, 'jobFile'])->whereNumber('job')->where('name', '[a-z.]{5,20}')->name('files.slicer');
 
+        // Studio do caso e cefalometria.
+        Route::get('casos/{case}/studio', [\App\Http\Controllers\GoVision\StudioController::class, 'show'])->whereNumber('case')->name('cases.studio');
+        Route::get('casos/{case}/studio/estado', [\App\Http\Controllers\GoVision\StudioController::class, 'status'])->whereNumber('case')->name('cases.studio.status');
+        Route::get('casos/{case}/exames/{exam}/cefalometria', [\App\Http\Controllers\GoVision\CephController::class, 'show'])->whereNumber('case')->whereNumber('exam')->name('cases.ceph');
+        Route::get('arquivos/exames/{exam}/cefalometria', [\App\Http\Controllers\GoVision\CephController::class, 'data'])->whereNumber('exam')->name('exams.ceph');
+        Route::post('arquivos/exames/{exam}/cefalometria', [\App\Http\Controllers\GoVision\CephController::class, 'save'])->whereNumber('exam')->middleware('throttle:60,1')->name('exams.ceph.save');
+
         Route::get('arquivos/exames/{exam}/original', [FileController::class, 'original'])->whereNumber('exam')->name('files.original');
         Route::get('arquivos/analises/{analysis}/anotada', [FileController::class, 'annotated'])->whereNumber('analysis')->name('files.annotated');
         Route::get('arquivos/analises/{analysis}/figuras/{figure}', [FileController::class, 'figure'])->whereNumber('analysis')->where('figure', '[a-f0-9]{64}')->name('files.figure');

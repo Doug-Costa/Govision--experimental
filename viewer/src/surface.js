@@ -59,7 +59,7 @@ if (root) {
 
   const inputs = [...root.querySelectorAll('[data-surface]')];
   inputs.forEach((inp, i) => inp.addEventListener('change', () => load(inp, i)));
-  root.querySelectorAll('[data-cam]').forEach((b) => b.addEventListener('click', () => camera(b.dataset.cam)));
+  document.querySelectorAll('[data-cam]').forEach((b) => b.addEventListener('click', () => camera(b.dataset.cam)));
   root.querySelector('[data-opacity]')?.addEventListener('input', (e) => {
     actors.forEach((a) => a.getProperty().setOpacity(Number(e.target.value) / 100));
     rw.render();

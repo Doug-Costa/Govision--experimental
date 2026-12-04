@@ -20,6 +20,7 @@
             <p class="muted">{{ $case->patient->name }} · <span class="case-uid" title="Identificador próprio do caso">{{ $case->uid }}</span>
                 · {{ $phases->where('status', 'sealed')->count() }} {{ $phases->where('status', 'sealed')->count() === 1 ? 'fase selada' : 'fases seladas' }}</p></div>
         <div class="actions">
+            <a class="btn" href="{{ route('gv.cases.studio', $case) }}">Studio do caso</a>
             <a class="btn" href="{{ route('gv.cases.timeline', $case) }}">Exames, notas e linha do tempo</a>
             <a class="btn" href="{{ route('gv.cases.volumes', $case) }}">Volumes 3D</a>
             @if ($open)

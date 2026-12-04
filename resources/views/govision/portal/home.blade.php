@@ -41,7 +41,7 @@
             <div class="dg-vision-recent">
                 <span class="muted small">Continuar de onde parou</span>
                 @foreach ($recent as $c)
-                    <a href="{{ route('gv.cases.show', $c) }}"><strong>{{ $c->title }}</strong><span class="muted small">{{ $c->patient->name }} · {{ ['draft' => 'Rascunho', 'processing' => 'Processando', 'in_review' => 'Em revisão', 'reviewed' => 'Revisado'][$c->status] ?? $c->status }}</span></a>
+                    <a href="{{ route('gv.cases.studio', $c) }}"><strong>{{ $c->title }}</strong><span class="muted small">{{ $c->patient->name }} · {{ ['draft' => 'Rascunho', 'processing' => 'Processando', 'in_review' => 'Em revisão', 'reviewed' => 'Revisado'][$c->status] ?? $c->status }}</span></a>
                 @endforeach
             </div>
         @endif
