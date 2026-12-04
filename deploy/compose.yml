@@ -1,0 +1,112 @@
+# GO Vision na Hetzner. Dados e segredos ficam em /opt/go-vision (fora do repo).
+#   /opt/go-vision/app.env               (600) APP_KEY e GOVISION_VISUAL_ENDPOINT
+#   /opt/go-vision/storage/              (10001) storage do Laravel + SQLite
+#   /opt/go-vision/secrets/provider_key  (600, 10001) chave do provedor visual
+#   /opt/go-vision/secrets/gate_key      (600, 10001) chave do portão do Core
+#   /opt/go-vision/gate/gate-key.conf    (600, 101)   map do nginx com a mesma chave
+#   /opt/go-vision/secrets/v6_key        (600, 10001) chave do endpoint /govision/evidence (mesma de
+#                                        /opt/GoIntelligence/dentino_rag_project/data/govision/evidence.key)
+# Uso: docker compose -p go-vision -f deploy/compose.yml up -d --build
+name: go-vision
+
+x-app: &app
+  image: go-vision:${GOVISION_TAG:-current}
+  env_file: /opt/go-vision/app.env
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_URL: https://dentalgo.com.br
+    GOVISION_PATH_PREFIX: future-project
+    DB_CONNECTION: sqlite
+    DB_DATABASE: /app/storage/govision.sqlite
+    SESSION_DRIVER: database
+    SESSION_ENCRYPT: "true"
+    SESSION_COOKIE: govision_session
+    SESSION_PATH: /future-project
+    SESSION_SECURE_COOKIE: "true"
+    SESSION_SAME_SITE: lax
+    SESSION_LIFETIME: "120"
+    QUEUE_CONNECTION: database
+    # Prazos (auditoria G14): HTTP visual 150 < job 200; HTTP acervo 240 < job 280 < worker 300 < retry_after 360.
+    DB_QUEUE_RETRY_AFTER: "360"
+    CACHE_STORE: database
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: warning
+    GOVISION_AUTH_DRIVER: core
+    GOVISION_VISUAL_DRIVER: openai
+    # Mais forte disponível que marca de forma estável (02/12): 6.1-sol e 6-sol devolveram 0 achados.
+    GOVISION_VISUAL_MODEL: cx/gpt-6-astra
+    GOVISION_EVIDENCE_DRIVER: v6
+    GOVISION_PROVIDER_KEY_FILE: /run/secrets/provider_key
+    GOVISION_EVIDENCE_KEY_FILE: /run/secrets/v6_key
+    GOVISION_EVIDENCE_URL: http://dentino-api-v4:8001
+    GOVISION_CORE_URL: http://go-vision-core-gate:8080
+    GOVISION_GATE_KEY_FILE: /run/secrets/gate_key
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+    - /app/bootstrap/cache:uid=10001,gid=10001,size=8m
+    - /data:uid=10001,gid=10001,size=8m
+    - /config:uid=10001,gid=10001,size=8m
+  volumes:
+    - /opt/go-vision/storage:/app/storage
+    - /opt/go-vision/secrets:/run/secrets:ro
+  cap_drop: [ALL]
+  # O binário frankenphp tem a file capability cap_net_bind_service; sem ela no
+  # conjunto delimitador o exec falha (EPERM). Nada além disso é devolvido.
+  cap_add: [NET_BIND_SERVICE]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  networks: [default, dentino]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  web:
+    <<: *app
+    container_name: go-vision-web
+    build: { context: .., dockerfile: docker/Dockerfile, target: release }
+    ports: ["127.0.0.1:18095:8080"]
+    mem_limit: 768m
+    # Só o web fala com o portão do Core (rede interna exclusiva).
+    networks: [default, dentino, gvcore]
+
+  worker:
+    <<: *app
+    container_name: go-vision-worker
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1", "--timeout=300", "--max-time=3600"]
+    healthcheck: { disable: true }
+    mem_limit: 768m
+    depends_on: [web]
+
+  # Portão próprio até a API do Core: 3 rotas, chave exclusiva, sem estado.
+  gate:
+    image: nginx:stable-alpine
+    container_name: go-vision-core-gate
+    entrypoint: []
+    command: ["nginx", "-g", "daemon off;"]
+    user: "101:101"
+    read_only: true
+    tmpfs: ["/tmp:uid=101,gid=101,size=8m"]
+    volumes:
+      - ./gate/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /opt/go-vision/gate/gate-key.conf:/etc/nginx/gate-key.conf:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    restart: unless-stopped
+    networks: [gvcore, corestage]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+networks:
+  gvcore:
+    internal: true
+  corestage:
+    external: true
+    name: dentalgo-core-stage-20261110
+  dentino:
+    external: true
+    name: dentino-network-v4

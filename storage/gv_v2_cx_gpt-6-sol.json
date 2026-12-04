@@ -1,0 +1,141 @@
+[
+    {
+        "s": 20.5,
+        "findings": [],
+        "report": {
+            "teeth_present": [
+                "17",
+                "16",
+                "15",
+                "14",
+                "13",
+                "12",
+                "11",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "37",
+                "36",
+                "35",
+                "34",
+                "33",
+                "32",
+                "31",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47"
+            ],
+            "teeth_not_identified": [
+                "18",
+                "28",
+                "38",
+                "48"
+            ],
+            "teeth_notes": "Terceiros molares não identificados; não há dentes inclusos ou anomalias de posição evidentes.",
+            "dental_periapical": "Não se identificam imagens radiolúcidas coronárias extensas, alterações periapicais evidentes ou materiais endodônticos nesta imagem. A avaliação de cáries pequenas, especialmente interproximais, é limitada pela técnica panorâmica.",
+            "periodontium": "Cristas ósseas alveolares sem perda expressiva evidente na avaliação panorâmica. Não se identifica cálculo com segurança.",
+            "adjacent_structures": [
+                {
+                    "structure": "Seios maxilares",
+                    "observation": "Porções visualizadas sem alteração radiográfica evidente."
+                },
+                {
+                    "structure": "Fossas nasais",
+                    "observation": "Porções visualizadas sem alteração radiográfica evidente."
+                },
+                {
+                    "structure": "Canal mandibular e forames mentuais",
+                    "observation": "Trajeto dos canais mandibulares parcialmente identificável; forames mentuais de delimitação limitada."
+                },
+                {
+                    "structure": "Cabeças da mandíbula\/ATM",
+                    "observation": "Cabeças da mandíbula parcialmente fora do campo, sem avaliação adequada das ATM."
+                }
+            ],
+            "priorities": [
+                "Conferir clinicamente a condição dentária e periodontal.",
+                "Considerar radiografias interproximais ou periapicais se houver suspeita clínica localizada."
+            ]
+        }
+    },
+    {
+        "s": 21.2,
+        "findings": [],
+        "report": {
+            "teeth_present": [
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47"
+            ],
+            "teeth_not_identified": [
+                "18",
+                "28",
+                "38",
+                "48"
+            ],
+            "teeth_notes": "Terceiros molares não identificados na imagem; os demais dentes relacionados são identificáveis, sem inclusão ou alteração de angulação evidente.",
+            "dental_periapical": "Não se observam imagens radiolúcidas coronárias extensas ou alterações periapicais evidentes. Não se identificam tratamentos endodônticos, pinos, implantes ou restaurações extensas. A avaliação de lesões pequenas e de superfícies interproximais é limitada pela panorâmica.",
+            "periodontium": "Cristas ósseas alveolares sem perda acentuada evidente nas regiões avaliáveis. Não se identifica cálculo radiopaco evidente; alterações periodontais discretas não podem ser excluídas por esta imagem.",
+            "adjacent_structures": [
+                {
+                    "structure": "Seios maxilares",
+                    "observation": "Porções visualizadas sem alteração radiográfica evidente; avaliação limitada pelas sobreposições da técnica."
+                },
+                {
+                    "structure": "Fossas nasais",
+                    "observation": "Porções visualizadas sem alteração radiográfica evidente."
+                },
+                {
+                    "structure": "Canal mandibular",
+                    "observation": "Trajeto parcialmente identificável bilateralmente, sem alteração evidente nas porções avaliáveis."
+                },
+                {
+                    "structure": "Forames mentuais",
+                    "observation": "Regiões sem alteração evidente; delimitação limitada nesta imagem."
+                },
+                {
+                    "structure": "Cabeças da mandíbula\/ATM",
+                    "observation": "Fora do campo avaliável; não é possível descrevê-las."
+                }
+            ],
+            "priorities": [
+                "Conferir clinicamente o estado dentário e periodontal.",
+                "Considerar radiografias interproximais se houver suspeita clínica de cárie proximal.",
+                "Confirmar em registros clínicos ou exames anteriores a condição dos terceiros molares não identificados."
+            ]
+        }
+    }
+]

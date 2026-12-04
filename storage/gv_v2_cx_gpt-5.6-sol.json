@@ -1,0 +1,209 @@
+[
+    {
+        "s": 30,
+        "findings": [
+            [
+                "restorative",
+                "16–17",
+                "Restaurações oclusais radiopacas",
+                {
+                    "x": 0.235,
+                    "y": 0.385,
+                    "r": 0.06
+                }
+            ],
+            [
+                "restorative",
+                "26–27",
+                "Restaurações oclusais radiopacas",
+                {
+                    "x": 0.755,
+                    "y": 0.385,
+                    "r": 0.06
+                }
+            ]
+        ],
+        "report": {
+            "teeth_present": [
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47"
+            ],
+            "teeth_not_identified": [
+                "18",
+                "28",
+                "38",
+                "48"
+            ],
+            "teeth_notes": "Dentição permanente. Não foram identificados terceiros molares; ausência clínica, agenesia ou remoção prévia não podem ser diferenciadas apenas por esta imagem. Não se observam dentes inclusos ou impactados no campo avaliado.",
+            "dental_periapical": "Imagens radiopacas oclusais compatíveis com restaurações em molares superiores bilateralmente. Não se identificam tratamentos endodônticos, pinos ou implantes. Não se evidenciam imagens radiolúcidas periapicais definidas. A avaliação de cáries proximais e recorrentes é limitada pela técnica panorâmica.",
+            "periodontium": "Cristas ósseas alveolares com altura globalmente preservada, sem perda óssea alveolar moderada ou severa evidente. Não se observa cálculo radiopaco expressivo nesta imagem.",
+            "adjacent_structures": [
+                {
+                    "structure": "Seios maxilares",
+                    "observation": "Visualizados bilateralmente, sem opacificação extensa ou alteração óssea grosseira evidente; avaliação do assoalho limitada por sobreposições dentárias."
+                },
+                {
+                    "structure": "Fossas nasais",
+                    "observation": "Visualizadas, com septo nasal aproximadamente central e sem alteração radiográfica grosseira evidente."
+                },
+                {
+                    "structure": "Canais mandibulares",
+                    "observation": "Traçados bilateralmente no corpo mandibular, sem descontinuidade grosseira aparente."
+                },
+                {
+                    "structure": "Forames mentuais",
+                    "observation": "Projetados bilateralmente nas regiões de pré-molares, sem alteração grosseira evidente."
+                },
+                {
+                    "structure": "Cabeças da mandíbula\/ATM",
+                    "observation": "Porções superiores das cabeças da mandíbula parcialmente fora do campo, impossibilitando avaliação completa das superfícies articulares."
+                }
+            ],
+            "priorities": [
+                "Conferir clinicamente as restaurações dos molares superiores.",
+                "Considerar radiografias interproximais para pesquisa de cárie proximal ou recorrente.",
+                "Correlacionar a não identificação dos terceiros molares com histórico de exodontia ou agenesia.",
+                "Se houver sinais ou sintomas de ATM, complementar com exame direcionado, pois as cabeças da mandíbula estão parcialmente fora do campo."
+            ]
+        }
+    },
+    {
+        "s": 35.3,
+        "findings": [
+            [
+                "position",
+                "48",
+                "48 mesioangulado",
+                {
+                    "x": 0.176,
+                    "y": 0.631,
+                    "r": 0.055
+                }
+            ],
+            [
+                "position",
+                "38",
+                "38 mesioangulado",
+                {
+                    "x": 0.817,
+                    "y": 0.627,
+                    "r": 0.055
+                }
+            ],
+            [
+                "restorative",
+                "46",
+                "Restauração em 46",
+                {
+                    "x": 0.334,
+                    "y": 0.601,
+                    "r": 0.028
+                }
+            ],
+            [
+                "restorative",
+                "36",
+                "Restauração em 36",
+                {
+                    "x": 0.653,
+                    "y": 0.599,
+                    "r": 0.03
+                }
+            ]
+        ],
+        "report": {
+            "teeth_present": [
+                "18",
+                "17",
+                "16",
+                "15",
+                "14",
+                "13",
+                "12",
+                "11",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "48",
+                "47",
+                "46",
+                "45",
+                "44",
+                "43",
+                "42",
+                "41",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38"
+            ],
+            "teeth_not_identified": [],
+            "teeth_notes": "Dentição permanente completa identificável. Dentes 38 e 48 mesioangulados, parcialmente irrompidos e com espaço eruptivo reduzido, em proximidade com as faces distais de 37 e 47, respectivamente. Demais terceiros molares identificáveis, sem alteração posicional relevante nesta projeção.",
+            "dental_periapical": "Pequenas imagens radiopacas oclusais compatíveis com restaurações em 46 e 36. Não são identificados tratamentos endodônticos, pinos ou implantes. Não se observam imagens radiolúcidas periapicais bem delimitadas; a avaliação de cáries iniciais e das faces distais de 37 e 47 é limitada pela natureza panorâmica e pelas sobreposições locais.",
+            "periodontium": "Cristas ósseas alveolares globalmente preservadas, sem perda óssea alveolar moderada ou severa evidente. Não há cálculo radiopaco volumoso identificável nesta incidência.",
+            "adjacent_structures": [
+                {
+                    "structure": "Seios maxilares",
+                    "observation": "Pneumatizados, com limites corticais identificáveis e sem opacificação extensa evidente; assoalhos projetados em relação habitual com os dentes posteriores."
+                },
+                {
+                    "structure": "Fossas nasais",
+                    "observation": "Contornos ósseos identificáveis, sem assimetria grosseira evidente nesta projeção."
+                },
+                {
+                    "structure": "Canal mandibular",
+                    "observation": "Trajeto bilateral parcialmente identificável, passando inferiormente às raízes dos molares; relação tridimensional com 38 e 48 não pode ser definida pela panorâmica."
+                },
+                {
+                    "structure": "Forames mentuais",
+                    "observation": "Projeções compatíveis com os forames mentuais nas regiões de pré-molares inferiores, sem alteração evidente."
+                },
+                {
+                    "structure": "Cabeças da mandíbula\/ATM",
+                    "observation": "Cabeças mandibulares visualizadas bilateralmente, aproximadamente simétricas, com avaliação limitada pela projeção e proximidade aos limites superiores do campo."
+                }
+            ],
+            "priorities": [
+                "Avaliar clinicamente a erupção e os tecidos pericoronários associados a 38 e 48.",
+                "Conferir as faces distais de 37 e 47, preferencialmente com radiografias interproximais ou periapicais se houver indicação clínica.",
+                "Verificar clinicamente a integridade das restaurações oclusais em 36 e 46.",
+                "Considerar TCFC somente se a avaliação cirúrgica dos terceiros molares exigir definição tridimensional da relação com o canal mandibular."
+            ]
+        }
+    }
+]
